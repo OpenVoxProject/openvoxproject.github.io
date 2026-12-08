@@ -1,6 +1,11 @@
 title: OpenVox
 url: "https://openvoxproject.org"
 
+# Current OpenVox major version. Selects the release package
+# (openvox<N>-release) in the install commands on get-started.html, so a new
+# major is a one-line change here.
+openvox_release: 9
+
 markdown: kramdown
 kramdown:
   input: GFM

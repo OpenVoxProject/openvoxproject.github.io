@@ -60,13 +60,13 @@ description: "Install OpenVox and get your first node under management: agent in
     <vox-tab slot="tab" panel="rpm">RHEL / EL</vox-tab>
     <vox-tab-panel name="deb">
       <pre class="code-block"><code>release="$(. /etc/os-release && echo "${ID}${VERSION_ID}")"
-wget "https://apt.voxpupuli.org/openvox8-release-${release}.deb"
-sudo dpkg -i "openvox8-release-${release}.deb"
+wget "https://apt.voxpupuli.org/openvox{{ site.openvox_release }}-release-${release}.deb"
+sudo dpkg -i "openvox{{ site.openvox_release }}-release-${release}.deb"
 sudo apt update
 sudo apt install openvox-agent</code></pre>
     </vox-tab-panel>
     <vox-tab-panel name="rpm">
-      <pre class="code-block"><code>sudo rpm -Uvh "https://yum.voxpupuli.org/openvox8-release-el-$(rpm -E %rhel).noarch.rpm"
+      <pre class="code-block"><code>sudo rpm -Uvh "https://yum.voxpupuli.org/openvox{{ site.openvox_release }}-release-el-$(rpm -E %rhel).noarch.rpm"
 sudo yum install openvox-agent</code></pre>
     </vox-tab-panel>
   </vox-tabs>
@@ -74,7 +74,9 @@ sudo yum install openvox-agent</code></pre>
   <div class="vox-prose vox-m-top-lg">
     <p>
       That's the whole install. For prerequisites, connecting an agent to a server, and
-      Windows/macOS, see the <a href="/install.html">Installation Guide</a>.
+      Windows/macOS, see the
+      <a href="https://docs.openvoxproject.org/openvox/latest/install_pre.html" target="_blank" rel="noopener">Installation Guide</a>
+      in the documentation.
     </p>
   </div>
 </section>
@@ -82,9 +84,13 @@ sudo yum install openvox-agent</code></pre>
 <section class="section">
   <h2 class="section-heading" id="try-it">Try it</h2>
   <div class="vox-prose">
-    <p>With the agent installed, apply a manifest directly, no server required:</p>
+    <p>
+      With the agent installed, apply a manifest directly, no server required. The
+      command uses the full path because <code>/opt/puppetlabs/bin</code> may not be on
+      your <code>PATH</code> yet:
+    </p>
   </div>
-  <pre class="code-block vox-m-top-md"><code>puppet apply -e "notify { 'hello, world': }"</code></pre>
+  <pre class="code-block vox-m-top-md"><code>/opt/puppetlabs/bin/puppet apply -e "notify { 'hello, world': }"</code></pre>
   <div class="vox-prose vox-m-top-md">
     <p>
       From here, the

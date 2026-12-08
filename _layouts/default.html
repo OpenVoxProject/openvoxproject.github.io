@@ -88,19 +88,17 @@
 
     <vox-footer>
       <vox-footer-column heading="Products">
-        <a href="/products/openvox.html">OpenVox</a>
-        <a href="/products/openvox-server.html">OpenVox Server</a>
-        <a href="/products/openvoxdb.html">OpenVoxDB</a>
-        <a href="/products/openfact.html">OpenFact</a>
-        <a href="/products/openbolt.html">OpenBolt</a>
-        <a href="/products/openvox-containers.html">OpenVox Containers</a>
+        {% assign footer_products = site.products | sort: "order" %}
+        {% for product in footer_products %}
+        <a href="{{ product.url }}">{{ product.name }}</a>
+        {% endfor %}
       </vox-footer-column>
       <vox-footer-column heading="Project">
         <a href="/about.html">About</a>
         <a href="/why-openvox.html">Why OpenVox</a>
         <a href="/products.html">Products</a>
         <a href="/get-started.html">Get Started</a>
-        <a href="/install.html">Installation Guide</a>
+        <a href="https://docs.openvoxproject.org/openvox/latest/install_pre.html" target="_blank" rel="noopener">Installation Guide{% include external-icon.html %}</a>
         <a href="https://docs.openvoxproject.org/" target="_blank">Documentation</a>
         <a href="/get-support.html">Get Support</a>
         <a href="/vpat.html">Accessibility &amp; VPAT</a>

@@ -126,6 +126,18 @@ vox-card [slot='icon'] svg {
   vertical-align: -0.05em;
 }
 
+/* A link in a card's body text is light DOM outside .vox-prose, so without
+   this it falls back to the browser's default blue (and visited purple),
+   which ignores the theme. Mirror the voxblocks prose link colors. */
+vox-card > a {
+  color: var(--vox-color-brand-1);
+  text-decoration: underline;
+}
+
+vox-card > a:hover {
+  color: var(--vox-color-brand-2);
+}
+
 .code-block {
   margin: 0;
   padding: var(--vox-space-4);
