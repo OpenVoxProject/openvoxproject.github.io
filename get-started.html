@@ -51,9 +51,21 @@ description: "Install OpenVox and get your first node under management: agent in
       Packages are published at
       <a href="https://apt.voxpupuli.org/" target="_blank">apt.voxpupuli.org</a> and
       <a href="https://yum.voxpupuli.org/" target="_blank">yum.voxpupuli.org</a>. Both
-      commands below detect your release automatically.
+      commands below detect your release automatically. If the download fails, check
+      that your release is one of the
+      <a href="https://docs.openvoxproject.org/openvox/latest/supported_platforms.html" target="_blank" rel="noopener">supported platforms</a>.
     </p>
   </div>
+
+  <vox-callout variant="info" heading="Coming from Puppet?" class="vox-m-top-md">
+    OpenVox packages replace the Puppet packages and keep using
+    <code>/etc/puppetlabs/</code>, so back that directory up first. Move to OpenVox 8
+    before OpenVox 9: version 9 removes settings that were deprecated in 8 and moves the
+    agent to Ruby 4.0. See
+    <a href="https://docs.openvoxproject.org/openvox/latest/release_notes.html#if-youre-upgrading-from-puppet-open-source" target="_blank" rel="noopener">upgrading from Puppet</a>
+    and
+    <a href="https://docs.openvoxproject.org/openvox/latest/upgrade_major.html" target="_blank" rel="noopener">upgrading from OpenVox 8 to OpenVox 9</a>.
+  </vox-callout>
 
   <vox-tabs class="vox-m-top-md">
     <vox-tab slot="tab" panel="deb" selected>Debian / Ubuntu</vox-tab>
