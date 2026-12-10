@@ -1,7 +1,7 @@
 ---
 pageId: get-started
 title: "Get Started — OpenVox"
-description: "Install OpenVox and get your first node under management: agent install for Debian/Ubuntu and RHEL, a local test run, and where to go next."
+description: "Install OpenVox and get your first node under management: agent install for Linux, macOS, and Windows, a local test run, and where to go next."
 ---
 <vox-breadcrumbs class="vox-p-top-md">
     <a href="/">Home</a>
@@ -48,11 +48,11 @@ description: "Install OpenVox and get your first node under management: agent in
   <h2 class="section-heading">Install the agent</h2>
   <div class="vox-prose">
     <p>
-      Packages are published at
+      Linux packages are published at
       <a href="https://apt.voxpupuli.org/" target="_blank">apt.voxpupuli.org</a> and
-      <a href="https://yum.voxpupuli.org/" target="_blank">yum.voxpupuli.org</a>. Both
-      commands below detect your release automatically. If the download fails, check
-      that your release is one of the
+      <a href="https://yum.voxpupuli.org/" target="_blank">yum.voxpupuli.org</a>, and
+      the two Linux commands below detect your release automatically. If a download
+      fails, check that your release is one of the
       <a href="https://docs.openvoxproject.org/openvox/latest/supported_platforms.html" target="_blank" rel="noopener">supported platforms</a>.
     </p>
   </div>
@@ -70,6 +70,8 @@ description: "Install OpenVox and get your first node under management: agent in
   <vox-tabs class="vox-m-top-md">
     <vox-tab slot="tab" panel="deb" selected>Debian / Ubuntu</vox-tab>
     <vox-tab slot="tab" panel="rpm">RHEL / EL</vox-tab>
+    <vox-tab slot="tab" panel="macos">macOS</vox-tab>
+    <vox-tab slot="tab" panel="windows">Windows</vox-tab>
     <vox-tab-panel name="deb">
       <pre class="code-block"><code>release="$(. /etc/os-release && echo "${ID}${VERSION_ID}")"
 wget "https://apt.voxpupuli.org/openvox{{ site.openvox_release }}-release-${release}.deb"
@@ -79,14 +81,33 @@ sudo apt install openvox-agent</code></pre>
     </vox-tab-panel>
     <vox-tab-panel name="rpm">
       <pre class="code-block"><code>sudo rpm -Uvh "https://yum.voxpupuli.org/openvox{{ site.openvox_release }}-release-el-$(rpm -E %rhel).noarch.rpm"
-sudo yum install openvox-agent</code></pre>
+sudo dnf install openvox-agent</code></pre>
+    </vox-tab-panel>
+    <vox-tab-panel name="macos">
+      <pre class="code-block"><code>brew install --cask openvoxproject/openvox/openvox{{ site.openvox_release }}-agent</code></pre>
+    </vox-tab-panel>
+    <vox-tab-panel name="windows">
+      <div class="vox-prose vox-m-bottom-md">
+        <p>
+          Run this in a PowerShell window opened with <strong>Run as administrator</strong>.
+          In a normal window the install fails without a message. The installer also
+          starts the <code>puppet</code> service.
+        </p>
+      </div>
+      <pre class="code-block"><code>$base = 'https://downloads.voxpupuli.org/windows/openvox{{ site.openvox_release }}/'
+$msi = (Invoke-WebRequest $base -UseBasicParsing).Links.href |
+  Where-Object { $_ -match '^openvox-agent-\d+\.\d+\.\d+-x64\.msi$' } |
+  Sort-Object { [version]($_ -replace '^openvox-agent-|-x64\.msi$') } |
+  Select-Object -Last 1
+Invoke-WebRequest "$base$msi" -OutFile $msi -UseBasicParsing
+Start-Process msiexec.exe -Wait -ArgumentList "/qn /norestart /i $msi"</code></pre>
     </vox-tab-panel>
   </vox-tabs>
 
   <div class="vox-prose vox-m-top-lg">
     <p>
       That's the whole install. For prerequisites, connecting an agent to a server, and
-      Windows/macOS, see the
+      the graphical macOS and Windows installers, see the
       <a href="https://docs.openvoxproject.org/openvox/latest/install_pre.html" target="_blank" rel="noopener">Installation Guide</a>
       in the documentation.
     </p>
@@ -97,12 +118,19 @@ sudo yum install openvox-agent</code></pre>
   <h2 class="section-heading" id="try-it">Try it</h2>
   <div class="vox-prose">
     <p>
-      With the agent installed, apply a manifest directly, no server required. The
-      command uses the full path because <code>/opt/puppetlabs/bin</code> may not be on
-      your <code>PATH</code> yet:
+      With the agent installed, apply a manifest directly, no server required. On Linux
+      and macOS the command uses the full path because <code>/opt/puppetlabs/bin</code>
+      may not be on your <code>PATH</code> yet:
     </p>
   </div>
   <pre class="code-block vox-m-top-md"><code>/opt/puppetlabs/bin/puppet apply -e "notify { 'hello, world': }"</code></pre>
+  <div class="vox-prose vox-m-top-md">
+    <p>
+      On Windows the installer adds <code>puppet</code> to the <code>PATH</code>, so
+      open a new PowerShell window and run:
+    </p>
+  </div>
+  <pre class="code-block vox-m-top-md"><code>puppet apply -e "notify { 'hello, world': }"</code></pre>
   <div class="vox-prose vox-m-top-md">
     <p>
       From here, the
