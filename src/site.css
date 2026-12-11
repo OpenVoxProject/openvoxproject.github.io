@@ -138,17 +138,12 @@ vox-card > a:hover {
   color: var(--vox-color-brand-2);
 }
 
-.code-block {
-  margin: 0;
-  padding: var(--vox-space-4);
-  background-color: var(--vox-color-bg-elv);
-  border: 1px solid var(--vox-color-divider);
-  border-radius: var(--vox-radius-md);
-  overflow-x: auto;
-  font-family: var(--vox-font-family-mono);
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--vox-color-text-1);
+/* JetBrains Mono joins some character pairs into one glyph, so "-|" in the
+   Windows install command's regex showed as a single symbol that isn't what
+   you type. font-variant-ligatures is inherited, so setting it on the host
+   reaches the code inside the component's shadow root. */
+vox-code-block {
+  font-variant-ligatures: none;
 }
 
 .billboard-graphic {
