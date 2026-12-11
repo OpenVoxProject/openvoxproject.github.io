@@ -18,9 +18,6 @@ npm run dev
 `npm run dev` runs Vite in watch mode and `jekyll serve --livereload` concurrently; the site is served at
 <http://localhost:4000>.
 
-If you don't have Node or Ruby installed, you can still build and view the site with only Docker (no
-livereload — rebuild the image to see changes) using the commands under [Deployment](#deployment).
-
 ## Building
 
 Vite must run before Jekyll — it bundles `src/` into `assets/` and writes `_data/manifest.json`, which the
@@ -45,11 +42,4 @@ The finished site lands in `_site/`.
 
 ## Deployment
 
-Pushes to `main` deploy to GitHub Pages via [deploy.yml](.github/workflows/deploy.yml). A multi-stage
-[Dockerfile](Dockerfile) (Node → Jekyll → nginx, serving on port 8080) is also built and published to
-ghcr.io by [docker-publish.yml](.github/workflows/docker-publish.yml) on pushes to `main` and `v*.*.*` tags:
-
-```console
-docker build -t openvox-site .
-docker run -p 8080:8080 openvox-site
-```
+Pushes to `main` deploy to GitHub Pages via [deploy.yml](.github/workflows/deploy.yml).
