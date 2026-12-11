@@ -34,7 +34,5 @@ exclude:
   - node_modules
   - src
   - vite.config.js
-  - Dockerfile
-  - nginx.conf
   - README.md
   - assets/.vite
