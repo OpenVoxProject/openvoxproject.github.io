@@ -36,15 +36,6 @@ body {
   padding: var(--vox-space-8) 0;
 }
 
-.section-eyebrow {
-  margin: 0 0 var(--vox-space-2);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--vox-color-brand-1);
-}
-
 .section-heading {
   margin: 0 0 var(--vox-space-4);
   font-size: 26px;
