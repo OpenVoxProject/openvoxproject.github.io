@@ -43,3 +43,10 @@ The finished site lands in `_site/`.
 ## Deployment
 
 Pushes to `main` deploy to GitHub Pages via [deploy.yml](.github/workflows/deploy.yml).
+
+## License
+
+The site's source and content are released under the [Apache License 2.0](LICENSE), the same license as the
+OpenVox software.
+
+The logos in `images/support/` belong to the companies they represent and are not covered by that license.
