@@ -40,6 +40,23 @@ The finished site lands in `_site/`.
 - `src/` — JS and CSS bundled by Vite (`main.js` imports voxblocks components as a side effect)
 - `_layouts/`, `_includes/` — Jekyll templates
 
+## Adding a support provider
+
+The commercial support providers on [Get Support](https://openvoxproject.org/get-support.html) are listed by
+hand in `get-support.html`. This is the only list: the one on voxpupuli.org was removed when that page became
+a redirect to this site. To add a company, open a pull request here that:
+
+- adds its logo to `images/support/` as a PNG that reads well on white, since the logo sits on a white plate
+  in both themes. Most of the existing logos are 320×170 pixels.
+- adds a `<vox-card class="support-card">` to the second grid in `get-support.html`, copied from an existing
+  card, with the company name, a link to its OpenVox or Puppet services, and one or two sentences on what it
+  offers. Set the image's `width` and `height` to the logo's size and leave `alt` empty, because the card's
+  heading already names the company.
+- keeps that grid in alphabetical order.
+
+The two larger cards at the top of the page were the "premier" tier on the old site. New providers go in the
+second grid.
+
 ## Deployment
 
 Pushes to `main` deploy to GitHub Pages via [deploy.yml](.github/workflows/deploy.yml).
