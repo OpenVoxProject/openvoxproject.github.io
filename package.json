@@ -1,6 +1,7 @@
 {
   "name": "openvoxproject",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "dev": "concurrently -n vite,jekyll -c blue,magenta \"npm:dev:assets\" \"npm:dev:jekyll\"",
